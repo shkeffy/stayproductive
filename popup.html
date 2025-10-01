@@ -1,0 +1,650 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>stayproductive</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --border-color: #e9ecef;
+            --accent: #007bff;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+        
+        [data-theme="dark"] {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --text-primary: #ffffff;
+            --text-secondary: #adb5bd;
+            --border-color: #404040;
+            --accent: #0d6efd;
+            --success: #198754;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+        
+        body {
+            width: 400px;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg-primary);
+            margin: 0;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+        
+        .header {
+            background: var(--accent);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 500;
+        }
+        
+        .header p {
+            margin: 8px 0 0 0;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .theme-toggle {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 4px;
+            width: 32px;
+            height: 32px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: background-color 0.2s ease;
+        }
+        
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .nav-tab {
+            flex: 1;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        
+        .nav-tab.active {
+            border-bottom-color: var(--accent);
+            color: var(--text-primary);
+        }
+        
+        .nav-tab:hover {
+            color: var(--text-primary);
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--bg-primary);
+            min-height: 300px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .section {
+            margin-bottom: 24px;
+        }
+        
+        .section h3 {
+            color: var(--text-primary);
+            margin: 0 0 16px 0;
+            font-size: 16px;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .input-group input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 14px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+        
+        .site-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+        
+        .site-item.blacklisted {
+            border-left: 3px solid var(--danger);
+        }
+        
+        .site-item.whitelisted {
+            border-left: 3px solid var(--success);
+        }
+        
+        .site-item.blocked {
+            border-left: 3px solid var(--warning);
+        }
+        
+        .site-item span {
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+        
+        .site-type {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+        
+        .empty-message {
+            text-align: center;
+            color: var(--text-secondary);
+            font-style: italic;
+            padding: 24px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+        
+        .settings-group {
+            margin-bottom: 20px;
+        }
+        
+        .settings-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        .settings-group select,
+        .settings-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 14px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        
+        .settings-group select:focus,
+        .settings-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-active {
+            background: var(--success);
+        }
+        
+        .status-inactive {
+            background: var(--danger);
+        }
+        
+        .help-text {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+        
+        .add-site-section {
+            background: var(--bg-secondary);
+            padding: 16px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .list-type-selector {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        
+        .list-type-btn {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .list-type-btn.blacklist {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+        
+        .list-type-btn.blacklist.active {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .list-type-btn.whitelist {
+            border-color: var(--success);
+            color: var(--success);
+        }
+        
+        .list-type-btn.whitelist.active {
+            background: var(--success);
+            color: white;
+        }
+        
+        .list-type-btn.block {
+            border-color: var(--warning);
+            color: var(--warning);
+        }
+        
+        .list-type-btn.block.active {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .site-type-selector {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        
+        .site-type-btn {
+            flex: 1;
+            padding: 6px 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            color: var(--text-secondary);
+        }
+        
+        .site-type-btn.active {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: white;
+        }
+        
+        .list-section {
+            margin-bottom: 24px;
+        }
+        
+        .list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .list-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .list-count {
+            background: var(--accent);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .message-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 6px;
+        }
+        
+        .message-text {
+            flex: 1;
+            font-size: 14px;
+            color: var(--text-primary);
+            margin-right: 12px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: var(--bg-secondary);
+            padding: 16px;
+            border-radius: 4px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <button class="theme-toggle" id="themeToggle"></button>
+        <h1>stayproductive</h1>
+        <p>Clean productivity system</p>
+    </div>
+    
+    <div class="nav-tabs">
+        <div class="nav-tab active" data-tab="lists">Lists</div>
+        <div class="nav-tab" data-tab="messages">Messages</div>
+        <div class="nav-tab" data-tab="settings">Settings</div>
+        <div class="nav-tab" data-tab="stats">Stats</div>
+    </div>
+    
+    <!-- Lists Tab -->
+    <div class="tab-content active" id="lists">
+        <div class="section">
+            <h3>Site Management</h3>
+            <p style="color: var(--text-secondary); font-size: 13px; margin-bottom: 16px;">
+                <strong>Blacklist:</strong> Sites where reminders appear<br>
+                <strong>Whitelist:</strong> Sites where reminders DON'T appear<br>
+                <strong>Block:</strong> Sites that are completely blocked
+            </p>
+            
+            <div class="add-site-section">
+                <div class="list-type-selector">
+                    <div class="list-type-btn blacklist active" data-list-type="blacklist">Blacklist</div>
+                    <div class="list-type-btn whitelist" data-list-type="whitelist">Whitelist</div>
+                    <div class="list-type-btn block" data-list-type="block">Block</div>
+                </div>
+                
+                <div class="site-type-selector">
+                    <div class="site-type-btn active" data-type="domain">Domain</div>
+                    <div class="site-type-btn" data-type="path">Path</div>
+                    <div class="site-type-btn" data-type="discord_server">Discord</div>
+                </div>
+                
+                <div class="input-group">
+                    <input type="text" id="siteInput" placeholder="Enter domain (e.g., example.com)">
+                    <button class="btn btn-primary" id="addSiteBtn">Add</button>
+                </div>
+                
+                <div class="help-text" id="helpText">
+                    Blacklist Domain: Add distracting sites where reminders should appear
+                </div>
+            </div>
+        </div>
+        
+        <div class="list-section">
+            <div class="list-header">
+                <div class="list-title">Blacklisted Sites</div>
+                <div class="list-count" id="blacklistCount">0</div>
+            </div>
+            <div id="blacklistList"></div>
+            <div id="blacklistEmpty" class="empty-message" style="display: block;">
+                No blacklisted sites. Add distracting sites to show reminders there.
+            </div>
+        </div>
+        
+        <div class="list-section">
+            <div class="list-header">
+                <div class="list-title">Whitelisted Sites</div>
+                <div class="list-count" id="whitelistCount">0</div>
+            </div>
+            <div id="whitelistList"></div>
+            <div id="whitelistEmpty" class="empty-message" style="display: block;">
+                No whitelisted sites. Add productive sites to exclude from reminders.
+            </div>
+        </div>
+        
+        <div class="list-section">
+            <div class="list-header">
+                <div class="list-title">Blocked Sites</div>
+                <div class="list-count" id="blockCount">0</div>
+            </div>
+            <div id="blockList"></div>
+            <div id="blockEmpty" class="empty-message" style="display: block;">
+                No blocked sites. Add sites to completely block access.
+            </div>
+        </div>
+    </div>
+    
+    <!-- Messages Tab -->
+    <div class="tab-content" id="messages">
+        <div class="section">
+            <h3>Custom Messages</h3>
+            <p style="color: var(--text-secondary); font-size: 13px; margin-bottom: 16px;">
+                Add custom messages that will randomly appear at the top of productivity prompts.
+            </p>
+            
+            <div class="add-site-section">
+                <div class="input-group">
+                    <input type="text" id="messageInput" placeholder="Enter a motivational message...">
+                    <button class="btn btn-primary" id="addMessageBtn">Add</button>
+                </div>
+                
+                <div class="help-text">
+                    These messages will randomly appear above the productivity questions.
+                </div>
+            </div>
+            
+            <div id="messageList"></div>
+            <div id="messageEmpty" class="empty-message" style="display: block;">
+                No custom messages added yet. Add motivational messages to inspire yourself!
+            </div>
+        </div>
+    </div>
+    
+    <!-- Settings Tab -->
+    <div class="tab-content" id="settings">
+        <div class="section">
+            <h3>Reminder Settings</h3>
+            
+            <div class="settings-group">
+                <label for="reminderInterval">Reminder Interval</label>
+                <select id="reminderInterval">
+                    <option value="60000">1 minute</option>
+                    <option value="120000">2 minutes</option>
+                    <option value="180000" selected>3 minutes</option>
+                    <option value="300000">5 minutes</option>
+                    <option value="600000">10 minutes</option>
+                </select>
+                <div class="help-text">How often reminders appear on blacklisted sites</div>
+            </div>
+            
+            <div class="settings-group">
+                <label for="initialDelay">Initial Delay</label>
+                <select id="initialDelay">
+                    <option value="5000">5 seconds</option>
+                    <option value="10000" selected>10 seconds</option>
+                    <option value="30000">30 seconds</option>
+                    <option value="60000">1 minute</option>
+                </select>
+                <div class="help-text">Delay before first reminder appears</div>
+            </div>
+            
+            <div class="settings-group">
+                <label for="promptType">Prompt Type</label>
+                <select id="promptType">
+                    <option value="exact">Exact sentence matching</option>
+                    <option value="freeform">Free-form answer</option>
+                </select>
+                <div class="help-text">How to dismiss reminders</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3>Extension Controls</h3>
+            
+            <div class="settings-group">
+                <label>
+                    <span class="status-indicator status-active" id="extensionStatus"></span>
+                    Extension Status
+                </label>
+                <button class="btn btn-danger" id="toggleExtension">Disable Extension</button>
+                <div class="help-text"> Disabling requires typing a long paragraph</div>
+            </div>
+            
+            <div class="settings-group">
+                <label>Reset Settings</label>
+                <button class="btn btn-danger" id="resetSettings">Reset to Defaults</button>
+                <div class="help-text">Clear all settings and start fresh</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Stats Tab -->
+    <div class="tab-content" id="stats">
+        <div class="section">
+            <h3>Productivity Statistics</h3>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalPrompts">0</div>
+                    <div class="stat-label">Total Prompts</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="successfulAnswers">0</div>
+                    <div class="stat-label">Successful Answers</div>
+                </div>
+            </div>
+            
+            <div class="settings-group">
+                <label>Export Data</label>
+                <button class="btn btn-primary" id="exportData">Export Statistics</button>
+                <div class="help-text">Download your productivity data as JSON</div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>
